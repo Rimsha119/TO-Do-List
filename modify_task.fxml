@@ -47,6 +47,16 @@
             </children>
         </HBox>
 
+        <!-- Priority (NEW) -->
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <children>
+                <Label text="Priority:" textFill="#483f00">
+                    <font><Font name="Cooper Black" size="14.0"/></font>
+                </Label>
+                <CheckBox fx:id="priorityBox" text="Mark as priority"/>
+            </children>
+        </HBox>
+
         <!-- Buttons -->
         <HBox spacing="10" style="-fx-alignment:center-right;">
             <children>

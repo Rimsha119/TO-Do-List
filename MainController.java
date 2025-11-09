@@ -98,7 +98,8 @@ public class MainController {
 
     private void addTaskToPane(Task t) {
         VBox box = vboxFor(t.getCategory());
-        CheckBox cb = new CheckBox(t.getDescription());
+        String label = t.isPriority() ? "⭐ " + t.getDescription() : t.getDescription();
+        CheckBox cb = new CheckBox(label);
         cb.setSelected(t.isCompleted());
         cb.setUserData(t);
 

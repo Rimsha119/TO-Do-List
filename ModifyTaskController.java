@@ -10,6 +10,7 @@ public class ModifyTaskController {
     @FXML private TextField descriptionField;
     @FXML private ChoiceBox<String> categoryChoice;
     @FXML private CheckBox completedBox;
+    @FXML private CheckBox priorityBox;   // NEW
     @FXML private Button saveBtn, cancelBtn;
 
     private Task original;
@@ -25,6 +26,8 @@ public class ModifyTaskController {
         descriptionField.setText(t.getDescription());
         categoryChoice.setValue(t.getCategory());
         completedBox.setSelected(t.isCompleted());
+        // set priority checkbox based on the task (NEW)
+        if (priorityBox != null) priorityBox.setSelected(t.isPriority());
     }
 
     @FXML
@@ -38,6 +41,8 @@ public class ModifyTaskController {
             default: modified = new FunTask(d.trim()); break;
         }
         modified.setCompleted(completedBox.isSelected());
+        // apply priority from checkbox (NEW)
+        modified.setPriority(priorityBox != null && priorityBox.isSelected());
         descriptionField.getScene().getWindow().hide();
     }
 
