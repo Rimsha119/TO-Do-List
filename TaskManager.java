@@ -37,7 +37,8 @@ public class TaskManager {
         try (PrintWriter pw = new PrintWriter(new FileWriter(file))) {
             for (String cat : tasksMap.keySet()) {
                 for (Task t : tasksMap.get(cat)) {
-                    pw.println(cat + ";" + escape(t.getDescription()) + ";" + t.isCompleted());
+                    pw.println(cat + ";" + escape(t.getDescription()) + ";" + t.isCompleted() + ";" + t.isPriority());
+
                 }
             }
         } catch (IOException e) {
@@ -50,7 +51,7 @@ public class TaskManager {
         try (BufferedReader br = new BufferedReader(new FileReader(file))) {
             String line;
             while ((line = br.readLine()) != null) {
-                String[] p = line.split(";", 3);
+                String[] p = line.split(";", 4);
                 if (p.length < 3) continue;
                 String cat = p[0];
                 String desc = unescape(p[1]);
@@ -63,6 +64,10 @@ public class TaskManager {
                     default: continue;
                 }
                 t.setCompleted(completed);
+                if (p.length >= 4) {
+                    boolean priority = Boolean.parseBoolean(p[3]);
+                    t.setPriority(priority);
+                }
                 tasksMap.get(cat).add(t);
             }
         } catch (IOException e) { e.printStackTrace(); }
